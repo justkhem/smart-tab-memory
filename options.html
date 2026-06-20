@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Tab Memory Options</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup" aria-labelledby="options-title">
+      <header class="header">
+        <img src="assets/icon-32.png" width="32" height="32" alt="">
+        <div>
+          <h1 id="options-title">Options</h1>
+          <p id="session-summary">Choose how sessions restore.</p>
+        </div>
+      </header>
+
+      <label class="note-field" for="restore-mode">
+        <span>Restore tabs</span>
+        <select id="restore-mode">
+          <option value="append">In the current window</option>
+          <option value="newWindow">In a new window</option>
+        </select>
+      </label>
+
+      <button id="save-options" type="button">Save Options</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

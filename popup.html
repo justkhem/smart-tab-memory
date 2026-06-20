@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Tab Memory</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="dashboard" aria-labelledby="app-title">
+      <aside class="sidebar" aria-labelledby="sessions-title">
+        <div class="brand-row">
+          <img src="assets/icon-32.png" width="32" height="32" alt="">
+          <div class="brand-copy">
+            <h1 id="app-title">Smart Tab Memory</h1>
+            <p id="session-count">0 sessions</p>
+          </div>
+          <button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle dark mode">◐</button>
+        </div>
+
+        <div class="sidebar-heading">
+          <h2 id="sessions-title">Sessions</h2>
+        </div>
+        <div class="sidebar-scroll">
+          <div id="sessions-list" class="sessions-list" role="listbox" aria-label="Saved sessions"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <input id="session-name" type="text" maxlength="120" placeholder="New session name">
+          <label class="checkbox-row">
+            <input id="close-tabs-after-save" type="checkbox">
+            <span>Close tabs after save</span>
+          </label>
+        </div>
+      </aside>
+
+      <section class="workspace" aria-labelledby="selected-session-title">
+        <header class="workspace-header">
+          <input id="selected-session-title" class="title-input" type="text" maxlength="120" aria-label="Selected session title">
+          <button id="save-session" class="primary-button" type="button">Save Current Window</button>
+          <p class="eyebrow">Workspace</p>
+        </header>
+
+        <div class="workspace-scroll">
+          <p id="session-summary">No session selected</p>
+
+          <section class="workspace-card note-card" aria-labelledby="note-title">
+            <div class="section-row">
+              <h2 id="note-title">Sticky Note</h2>
+              <button id="save-details" class="quiet-button" type="button">Save</button>
+            </div>
+            <div class="category-control" aria-label="Session category">
+              <label for="session-category">Category</label>
+              <select id="session-category"></select>
+              <span id="category-source" class="source-pill">Suggested</span>
+            </div>
+            <textarea id="session-note" rows="4" maxlength="500" placeholder="Add context for this session..."></textarea>
+          </section>
+
+          <section class="workspace-card" aria-labelledby="urls-title">
+            <div class="section-row">
+              <h2 id="urls-title">URLs</h2>
+              <span id="selected-count" class="count-pill">0 tabs</span>
+            </div>
+            <div id="category-list" class="category-list"></div>
+          </section>
+
+          <details class="secondary-tools">
+            <summary>More tools</summary>
+            <div class="tool-grid">
+              <select id="export-format" aria-label="Export format">
+                <option value="json">JSON</option>
+                <option value="markdown">Markdown (Pro)</option>
+                <option value="csv">CSV (Pro)</option>
+              </select>
+              <button id="export-sessions" class="secondary-button" type="button">Export</button>
+              <input id="import-file" class="file-input" type="file" accept="application/json,.json">
+              <button id="import-sessions" class="secondary-button" type="button">Import JSON</button>
+            </div>
+          </details>
+        </div>
+
+        <section class="action-bar" aria-label="Session actions">
+          <select id="restore-mode" aria-label="Restore destination">
+            <option value="append">Current window</option>
+            <option value="newWindow">New window</option>
+          </select>
+          <button id="restore-session" type="button">Restore Session</button>
+          <button id="restore-groups" class="secondary-button" type="button">Restore Groups</button>
+        </section>
+
+        <div class="pro-banner">
+          <span>Pro Sync &amp; AI features coming soon!</span>
+          <a id="pro-learn-more" href="#">Learn more</a>
+        </div>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <div id="delete-confirm" class="delete-popover" hidden>
+      <p>Confirm delete?</p>
+      <div>
+        <button id="confirm-delete" class="danger-button" type="button">Delete</button>
+        <button id="cancel-delete" class="quiet-button" type="button">Cancel</button>
+      </div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
